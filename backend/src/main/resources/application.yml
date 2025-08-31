@@ -1,0 +1,53 @@
+# =======================
+# Server Configuration
+# =======================
+server:
+  port: 8001
+  address: 0.0.0.0
+
+# =======================
+# PostgreSQL Configuration
+# =======================
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/splitwise_db
+    username: postgres
+    password: Prakash@518
+    driver-class-name: org.postgresql.Driver
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # Use "validate", "create", or "update" depending on environment
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# =======================
+# CORS Configuration
+# =======================
+cors:
+  allowed:
+    origins: "http://localhost:3000,http://yourfrontend.com"
+
+# =======================
+# JWT Configuration
+# =======================
+app:
+  jwtSecret: 613c00c3413843b793eed7abd49475070cf715998b9b8f16925293c463e696423b741ddd6a473d5b40f0f5de5f9bf276f5bda158739663a8ba186f8450ace53c
+  jwtExpirationInMs: 604800000  # 7 days
+
+# =======================
+# Logging Configuration
+# =======================
+logging:
+  level:
+    com.splitwise: INFO
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+
